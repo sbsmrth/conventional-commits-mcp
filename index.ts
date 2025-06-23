@@ -7,14 +7,21 @@ import * as dotenv from 'dotenv';
 import minimist from "minimist";
 import ModelClient, { isUnexpected } from "@azure-rest/ai-inference";
 import { AzureKeyCredential } from "@azure/core-auth";
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({
+  path: path.resolve(__dirname, '.env'),
+});
 
 // Parse command line arguments
 const argv = minimist(process.argv.slice(2));
 
 // Get API key from command line argument or fall back to environment variable
-const apiKey = argv.key || process.env.GITHUB_TOKEN;
+const apiKey = process.env.GITHUB_TOKEN || argv.key;
 const endpoint = "https://models.github.ai/inference";
 const model = "openai/gpt-4.1";
 
